@@ -1,0 +1,7 @@
+interface:
+  display_name: "无知审判"
+  short_description: "澄清设想、草案和推进中的关键未知，自动提议启动时先等待用户确认"
+  default_prompt: "请用 $ignorance-trial 对当前设想或草案开始无知审判，澄清最可能改变下一步决定的关键未知。"
+
+policy:
+  allow_implicit_invocation: true
