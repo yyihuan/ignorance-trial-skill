@@ -99,3 +99,7 @@ The Skill instructions and prompt examples are written in Chinese. gstack is an 
 - [Full behavior rules](SKILL.md)
 - [Prompt examples](prompts.md)
 - [Workflow ownership diagram](docs/diagrams/ignorance-trial-ownership.svg)
+
+## 离线阅读
+
+见[使用说明](draft.md)和[离线阅读页](index.html)。更新规则、说明、调用示例或流程图后，在仓库根目录用已安装 Pandoc 的环境运行 `python3 build-reading-page.py`。

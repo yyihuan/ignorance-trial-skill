@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无知审判 · 使用说明 v1.0</title><style>
+:root{color-scheme:light;--paper:#f7f5f0;--ink:#252b2b;--muted:#606d6a;--accent:#22685a;--line:#dedfd7}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+header{max-width:1120px;margin:auto;padding:70px 38px 36px}.eyebrow{font-size:12px;letter-spacing:.15em;color:var(--accent);font-weight:700}
+header h1{font-family:'Songti SC',serif;font-size:clamp(38px,7vw,70px);letter-spacing:.08em;line-height:1.2;margin:20px 0}
+header p{color:var(--muted);max-width:690px}.pill{display:inline-block;padding:3px 12px;border:1px solid #bbcdc5;border-radius:30px;font-size:12px;color:var(--accent)}
+nav{position:sticky;top:0;z-index:2;background:#f7f5f0f5;border-block:1px solid var(--line);padding:12px 24px;display:flex;justify-content:center;gap:25px;flex-wrap:wrap;font-size:14px}
+a{color:var(--accent);text-underline-offset:4px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+main{max-width:1120px;margin:0 auto;padding:30px 38px 80px}.note{padding:22px 26px;border-left:4px solid var(--accent);background:#eaf0eb;margin-bottom:40px}
+article{background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:35px 48px;margin-bottom:45px;overflow-wrap:anywhere}
+article>h1{font-size:28px;margin:0 0 22px}h2{font-size:24px;margin-top:50px;padding-top:16px;border-top:1px solid var(--line);line-height:1.5}h3{font-size:20px}
+p,li{max-width:85ch}li+li{margin-top:9px}blockquote{margin:24px 0;padding:6px 24px;border-left:3px solid var(--accent);background:#f0f4ed;color:#315b4f}
+table{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px;line-height:1.75}th{text-align:left;background:#edf1e9}th,td{padding:14px;border:1px solid var(--line);vertical-align:top}
+.diagram{overflow:auto;margin:28px 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:16px}.diagram svg{display:block;max-width:100%;height:auto;margin:auto}
+pre{overflow:auto;padding:12px;background:#eff0e9;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}code{font-size:.92em;background:#eff0e9;padding:2px 5px;border-radius:4px}footer{font-size:13px;color:var(--muted);text-align:center}
+@media(max-width:700px){body{font-size:16px}header{padding:40px 22px 20px}main{padding:22px 12px}article{padding:24px 20px}h2{font-size:21px}nav{gap:16px;padding:10px;font-size:13px}table{display:block;overflow:auto}th,td{min-width:125px}.diagram svg{min-width:450px}.note{padding:16px}}
+@media print{nav{display:none}body{background:white;font-size:11pt}header{padding:10px}header h1{font-size:30pt}main{padding:0}article{border:0;padding:0}h2{break-after:avoid}table,.diagram{break-inside:avoid}}
+</style></head>
+<body><header><div class="eyebrow">IGNORANCE TRIAL / 1.0</div>
+<h1>无知审判</h1><p>在投入具体工作之前，找出最可能让下一步走错方向的未知，并决定怎样处理。</p>
+<span class="pill">已落实 · 自动启动先确认</span></header>
+<nav aria-label="页面导航"><a href="#prompts">调用提示词</a><a href="#explanation">使用说明</a><a href="#handoff">gstack 归属</a><a href="#decisions">已落实选择</a><a href="#rules">规则全文</a></nav>
+<main><div class="note"><strong>前置澄清后移交。</strong><br>进入 gstack 后由它衔接适用阶段；出现当前阶段难以处理的实质性整体歧义时，再经确认有限澄清。</div>
+<article id="prompts"><h1 id="prompt-无知审判调用示例">无知审判调用示例</h1>
+<p>行为规则以 <a href="SKILL.md">SKILL.md</a>
+为准。将示例中的方括号内容替换为本次对象与材料即可调用。</p>
+<h2 id="prompt-新设想">新设想</h2>
+<pre class="text"><code>请用 $ignorance-trial 对下面的新设想开始无知审判，帮助我弄清目标和影响下一步的关键未知。
+
+设想：[我想做什么，以及目前为什么想做]
+已有材料：[相关材料或路径；没有则省略]</code></pre>
+<h2 id="prompt-已有草案">已有草案</h2>
+<pre class="text"><code>请用 $ignorance-trial 对这份草案开始无知审判，识别最可能使下一步走错方向的假设和信息缺口。
+
+草案：[文件路径、附件或正文]
+本次希望处理的范围：[范围]</code></pre>
+<h2 id="prompt-推进中的局部澄清">推进中的局部澄清</h2>
+<pre class="text"><code>请用 $ignorance-trial 对下面的问题做一次局部澄清。
+
+当前任务与阶段：[任务、正在使用的流程及阶段]
+已有决定与材料：[必要摘要或权威材料路径]
+新信息：[当前阶段难以处理、可能改变目标、边界或成功标准的信息]
+本次澄清范围：[具体问题]</code></pre>
+</article><article id="explanation"><h1 id="ex-无知审判--使用说明-v10">无知审判 · 使用说明 v1.0</h1>
+<p>更新：2026-10-03。状态：按用户“基于当前草案落实”的要求启用；自动识别后的正式启动仍需确认。</p>
+<blockquote>
+<p>在投入具体工作之前，找出最可能让下一步走错方向的未知，并决定怎样处理。</p>
+</blockquote>
+<h2 id="ex-01--工作方式">01 · 工作方式</h2>
+<p>手动调用
+<code>$ignorance-trial</code>，或说“对这个想法开始无知审判”。可复制的调用示例见本页提示词部分。</p>
+<p>采用“前置澄清后移交”的方式：无知审判帮助理解意图、发现关键未知、选择合适入口；进入
+gstack 后，由 gstack
+负责其适用范围内的阶段衔接。无知审判不逐阶段收回控制权。</p>
+<p>这里的“负责”指当前使用哪套流程指导工作，不表示另开 Agent，也不改变主
+Agent 的交付责任。gstack
+的阶段建议、用户选择和现有权限约束仍然有效，移交不等于自动执行全部后续阶段。</p>
+<h2 id="ex-02--已确认的方向">02 · 已确认的方向</h2>
+<ul>
+<li>名称采用“无知审判”。名称可以有戏剧感，实际交流保持直接、尊重，不把用户当作被审问者。</li>
+<li>面向编程、写作、学习、提示词与工具优化等任务；各领域共享判断原则，不共享固定问卷。</li>
+<li>自动候选识别可以相对宽泛：新设想、草案起步，以及工作中尚未被用户意识到的实质性歧义。</li>
+<li>自动识别后先提议启动，由用户确认兜底；不默认拦截每一个新任务。</li>
+<li>对 coding 产品，发现本机可用 gstack 时，在适当阶段优先考虑它。</li>
+<li>保留前轮建议：先读已有材料；区分用户选择、上下文缺失和证据缺口；允许小样帮助澄清；以可接受的下一步作为停止条件。</li>
+</ul>
+<h2 id="ex-03--启动宽泛识别一次确认">03 · 启动：宽泛识别，一次确认</h2>
+<p>“识别到候选场景”与“正式开始审判”是两件事。前者只需理解请求和必要的已有材料，不在用户确认前悄悄展开整套审问、调研或规划。</p>
+<p>候选场景可以很宽，但向用户发出启动建议时，应指出一个具体理由。例如：“你说要优化提示词，但目前还不清楚你想改善准确率还是表达风格；两种目标会改变评价方式。”只有“这是个新任务”而没有实质问题时，不必例行弹出确认。</p>
+<p>推荐的确认表达：</p>
+<blockquote>
+<p>我发现一个可能改变方向的问题：……。是否先启动一次无知审判，澄清到足以选择下一步为止？可以选择“开始”“先按当前理解继续”或“只处理这个问题”。</p>
+</blockquote>
+<p>用户未回复不算同意。可以继续不依赖该分歧、且已经获授权的工作；无法继续的部分明确说明缺少什么。拒绝或暂缓后，不因同一事实反复询问。只有新证据或范围变化才重新提出。</p>
+<p>手动调用同样尊重“启动时确认”的意图：若只是提到 Skill
+名称，确认本次对象与范围；若用户已经明确说“对这份草案开始无知审判”，对象、动作都已明确，可简短声明范围后开始，无须再问一次同样的问题。</p>
+<h2 id="handoff">04 · 为什么选择移交 gstack</h2>
+<p>本版按你的假设设计：gstack
+在其适用场景中更成熟。无知审判只保留跨领域的前置判断和必要的补充澄清，把领域内的探索、设计及后续流程交给现有能力。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>实际行为</th>
+<th>主要代价</th>
+<th>本版判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每阶段返回无知审判</td>
+<td>gstack 完成一步，就重新审视未知并决定下一步</td>
+<td>重复提问；两套流程竞争；容易反复重开问题</td>
+<td>不采用</td>
+</tr>
+<tr>
+<td>前置澄清后移交</td>
+<td>开始时帮助定向，随后由 gstack 衔接适用阶段</td>
+<td>需要明确何时允许再次介入</td>
+<td>当前采用</td>
+</tr>
+<tr>
+<td>coding 从一开始完全交给 gstack</td>
+<td>无知审判只负责识别领域并转交</td>
+<td>跨领域意图可能过早被解释成产品问题</td>
+<td>明确适配时可直接采用</td>
+</tr>
+</tbody>
+</table>
+<p>后两种可以共存。用户已经明确要构建 coding 产品，而且 gstack
+的探索入口能够处理眼前问题时，前置工作可以短到只有一段理解和一次交接，不必先跑完无知审判的所有内容。</p>
+<p>例如，“我想学某个概念，所以考虑写一个工具”仍需保留“学习是目的、工具是候选手段”的区别；“我要构建已有用户场景的工具”则可更快交给
+gstack。</p>
+<h2 id="ex-05--一次移交按需返回">05 · 一次移交，按需返回</h2>
+<p><div class="diagram" role="img" aria-label="无知审判与领域流程的归属"><!-- Generated by beautiful-mermaid@1.1.2; edit the paired .mmd source, not this file. -->
+<svg data-document-diagrams-source-sha256="d226c5fd4a56bf2d95c26abe9e35e65cf8bb3d8af1d6dd9acd68bad30103da57" data-document-diagrams-renderer="beautiful-mermaid@1.1.2" data-document-diagrams-theme="github-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 937.60025 2494.8129999999996" width="937.60025" height="2494.8129999999996" style="--bg:#ffffff;--fg:#1f2328;--line:#d1d9e0;--accent:#0969da;--muted:#59636e;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="draft-arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="draft-arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="draft-FIRST" data-label="首次自动提议">
+  <rect x="99.75533333333328" y="40" width="548.9125" height="807.9899999999999" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="99.75533333333328" y="40" width="548.9125" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="111.75533333333328" y="54" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">首次自动提议</text>
+</g>
+<g class="subgraph" data-id="draft-DOMAIN" data-label="领域流程中的再次介入">
+  <rect x="40" y="907.9899999999999" width="857.60025" height="1546.8229999999999" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="907.9899999999999" width="857.60025" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="52" y="921.9899999999999" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">领域流程中的再次介入</text>
+</g>
+<polyline class="edge" data-from="F" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="203.42033333333328,831.9899999999999 203.42033333333328,951.9899999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="296.80116666666663,120.9 296.80116666666663,168.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="B" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="已足够清楚" points="268.51949999999994,310.30833333333334 268.51949999999994,350.59000000000003 154.0878333333333,350.59000000000003 154.0878333333333,759.0899999999999 174.1986666666666,759.0899999999999 174.1986666666666,795.0899999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="需要" points="325.08283333333327,310.3083333333334 325.08283333333327,350.59000000000003 448.0078333333333,350.59000000000003 448.0078333333333,454.89000000000004" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="明确同意" points="396.7653333333333,508.69000000000005 396.7653333333333,520.69 252.75283333333329,520.69 252.75283333333329,624.99" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="C" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="拒绝或暂缓" points="499.2503333333333,508.69000000000005 499.2503333333333,520.69 553.0778333333333,520.69 553.0778333333333,588.99 544.5844999999999,588.99 544.5844999999999,624.99" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="C" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="未答复：不视为同意" points="448.0078333333333,508.69000000000005 448.0078333333332,588.99 456.5011666666666,588.99 456.5011666666666,624.99" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="足以选择下一步" points="252.75283333333329,678.79 252.75283333333329,759.0899999999999 232.64199999999994,759.0899999999999 232.64199999999994,795.0899999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="G" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="正常推进" points="169.2586666666666,988.8899999999999 169.2586666666666,1000.8899999999999 158.48499999999999,1000.8899999999999 158.48499999999999,1105.1899999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="G" data-to="J" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="出现新信息" points="237.58199999999994,988.8899999999999 237.58199999999994,1000.8899999999999 408.27149999999995,1000.8899999999999 408.27149999999995,1105.1899999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="J" data-to="N" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="否" points="368.5043333333333,1304.0258333333331 368.5043333333333,1355.793 314.4781666666666,1355.793 314.4781666666666,1739.723 298.72649999999993,1739.723 298.72649999999993,1775.723" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="J" data-to="K" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="是" points="448.0386666666666,1304.0258333333331 448.0386666666666,1355.793 477.3689999999999,1355.793 477.3689999999999,1460.0929999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="K" data-to="N" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="否" points="444.1473333333333,1626.2013333333332 444.1473333333333,1671.4229999999998 377.9648333333333,1671.4229999999998 377.9648333333333,1739.723 352.2298333333333,1739.723 352.2298333333333,1775.723" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="K" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="是" points="510.5906666666666,1626.201333333333 510.5906666666666,1671.4229999999998 551.0381666666666,1671.4229999999998 551.0381666666666,1775.723" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="I" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="明确同意" points="609.6906666666666,1829.5229999999997 609.6906666666666,1841.5229999999997 681.1552499999999,1841.5229999999997 681.1552499999999,1950.0479999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="I" data-to="M" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="拒绝或暂缓" points="551.0381666666666,1829.5229999999997 551.0381666666666,1853.5229999999997 471.0802499999999,1853.5229999999997 471.0802499999999,1909.8229999999999 462.5869166666666,1909.8229999999999 462.5869166666666,1950.0479999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="I" data-to="M" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="未答复：不视为同意" points="492.3856666666666,1829.5229999999997 492.3856666666666,1841.5229999999997 366.0102499999999,1841.5229999999997 366.0102499999999,1909.8229999999999 374.50358333333327,1909.8229999999999 374.50358333333327,1950.0479999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="L" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="足以选择下一步" points="681.1552499999999,1986.9479999999999 681.1552499999999,2115.923" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="R" data-to="P" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="否" points="652.8735833333333,2257.331333333333 652.8735833333333,2297.613 575.7852499999999,2297.613 575.7852499999999,2401.9129999999996" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<polyline class="edge" data-from="R" data-to="Q" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="是" points="709.4369166666665,2257.331333333333 709.4369166666665,2297.613 786.5252499999999,2297.613 786.5252499999999,2401.9129999999996" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#draft-arrowhead)" />
+<g class="edge-label" data-from="B" data-to="F" data-label="已足够清楚">
+  <rect x="115.0878333333333" y="551.69" width="77.05000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="153.6128333333333" y="566.84" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">已足够清楚</text>
+</g>
+<g class="edge-label" data-from="B" data-to="C" data-label="需要">
+  <rect x="427.0078333333333" y="381.59000000000003" width="41.41" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="447.71283333333326" y="396.74" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">需要</text>
+</g>
+<g class="edge-label" data-from="C" data-to="D" data-label="明确同意">
+  <rect x="219.75283333333329" y="551.69" width="65.17" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="252.3378333333333" y="566.84" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">明确同意</text>
+</g>
+<g class="edge-label" data-from="C" data-to="E" data-label="拒绝或暂缓">
+  <rect x="514.0778333333333" y="551.69" width="77.05000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="552.6028333333333" y="566.84" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">拒绝或暂缓</text>
+</g>
+<g class="edge-label" data-from="C" data-to="E" data-label="未答复：不视为同意">
+  <rect x="385.5078333333333" y="551.69" width="124.57000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="447.7928333333333" y="566.84" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">未答复：不视为同意</text>
+</g>
+<g class="edge-label" data-from="D" data-to="F" data-label="足以选择下一步">
+  <rect x="202.25283333333329" y="721.79" width="100.81000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="252.6578333333333" y="736.9399999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">足以选择下一步</text>
+</g>
+<g class="edge-label" data-from="G" data-to="H" data-label="正常推进">
+  <rect x="125.48499999999999" y="1031.8899999999999" width="65.17" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="158.07" y="1047.04" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">正常推进</text>
+</g>
+<g class="edge-label" data-from="G" data-to="J" data-label="出现新信息">
+  <rect x="369.27149999999995" y="1031.8899999999999" width="77.05000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="407.7964999999999" y="1047.04" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">出现新信息</text>
+</g>
+<g class="edge-label" data-from="J" data-to="N" data-label="否">
+  <rect x="299.4781666666666" y="1544.6079999999997" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="314.2431666666666" y="1559.7579999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">否</text>
+</g>
+<g class="edge-label" data-from="J" data-to="K" data-label="是">
+  <rect x="462.3689999999999" y="1386.7929999999997" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="477.1339999999999" y="1401.9429999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">是</text>
+</g>
+<g class="edge-label" data-from="K" data-to="N" data-label="否">
+  <rect x="362.9648333333333" y="1702.4229999999998" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="377.72983333333326" y="1717.5729999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">否</text>
+</g>
+<g class="edge-label" data-from="K" data-to="I" data-label="是">
+  <rect x="536.0381666666666" y="1702.4229999999998" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="550.8031666666666" y="1717.5729999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">是</text>
+</g>
+<g class="edge-label" data-from="I" data-to="L" data-label="明确同意">
+  <rect x="648.1552499999999" y="1872.5229999999997" width="65.17" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="680.74025" y="1887.6729999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">明确同意</text>
+</g>
+<g class="edge-label" data-from="I" data-to="M" data-label="拒绝或暂缓">
+  <rect x="432.08025" y="1872.5229999999997" width="77.05000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="470.60524999999996" y="1887.6729999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">拒绝或暂缓</text>
+</g>
+<g class="edge-label" data-from="I" data-to="M" data-label="未答复：不视为同意">
+  <rect x="303.5102499999999" y="1872.5229999999997" width="124.57000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="365.79524999999995" y="1887.6729999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">未答复：不视为同意</text>
+</g>
+<g class="edge-label" data-from="L" data-to="R" data-label="足以选择下一步">
+  <rect x="630.6552499999999" y="2042.6229999999996" width="100.81000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="681.0602499999999" y="2057.7729999999997" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">足以选择下一步</text>
+</g>
+<g class="edge-label" data-from="R" data-to="P" data-label="否">
+  <rect x="560.7852499999999" y="2328.613" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="575.5502499999999" y="2343.763" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">否</text>
+</g>
+<g class="edge-label" data-from="R" data-to="Q" data-label="是">
+  <rect x="771.5252499999999" y="2328.613" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="786.2902499999999" y="2343.763" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">是</text>
+</g>
+<g class="node" data-id="draft-A" data-label="初步意图或歧义" data-shape="rectangle">
+  <rect x="223.9561666666666" y="84" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="296.80116666666663" y="102.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">初步意图或歧义</text>
+</g>
+<g class="node" data-id="draft-B" data-label="需要前置澄清吗" data-shape="diamond">
+  <polygon points="296.80116666666663,168.9 381.64616666666666,253.745 296.80116666666663,338.59000000000003 211.95616666666663,253.745" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="296.80116666666663" y="253.745" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">需要前置澄清吗</text>
+</g>
+<g class="node" data-id="draft-F" data-label="进入合适的领域流程" data-shape="rectangle">
+  <rect x="115.75533333333328" y="795.0899999999999" width="175.32999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="203.42033333333328" y="813.54" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">进入合适的领域流程</text>
+</g>
+<g class="node" data-id="draft-C" data-label="说明具体理由和本次范围
+提议启动并等待明确答复" data-shape="rectangle">
+  <rect x="345.5228333333333" y="454.89000000000004" width="204.96999999999997" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="448.00783333333334" y="481.79" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="448.00783333333334" dy="-3.9000000000000012">说明具体理由和本次范围</tspan><tspan x="448.00783333333334" dy="16.900000000000002">提议启动并等待明确答复</tspan></text>
+</g>
+<g class="node" data-id="draft-D" data-label="启动无知审判
+澄清或定位所需证据" data-shape="rectangle">
+  <rect x="165.0878333333333" y="624.99" width="175.32999999999998" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="252.75283333333329" y="651.89" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="252.75283333333329" dy="-3.9000000000000012">启动无知审判</tspan><tspan x="252.75283333333329" dy="16.900000000000002">澄清或定位所需证据</tspan></text>
+</g>
+<g class="node" data-id="draft-E" data-label="仅继续不依赖分歧且已授权的工作
+受影响部分暂缓" data-shape="rectangle">
+  <rect x="368.4178333333333" y="624.99" width="264.25" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="500.5428333333333" y="651.89" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="500.5428333333333" dy="-3.9000000000000012">仅继续不依赖分歧且已授权的工作</tspan><tspan x="500.5428333333333" dy="16.900000000000002">受影响部分暂缓</tspan></text>
+</g>
+<g class="node" data-id="draft-G" data-label="领域流程处理本阶段问题" data-shape="rectangle">
+  <rect x="100.93533333333329" y="951.9899999999999" width="204.96999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="203.42033333333328" y="970.4399999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">领域流程处理本阶段问题</text>
+</g>
+<g class="node" data-id="draft-H" data-label="按领域规则衔接下一阶段" data-shape="rectangle">
+  <rect x="56" y="1105.1899999999998" width="204.96999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="158.48499999999999" y="1123.6399999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">按领域规则衔接下一阶段</text>
+</g>
+<g class="node" data-id="draft-J" data-label="新的实质性整体歧义吗
+目标 / 领域 / 边界 / 成功标准" data-shape="diamond">
+  <polygon points="408.27149999999995,1105.1899999999998 527.573,1224.4914999999999 408.27149999999995,1343.793 288.96999999999997,1224.4914999999999" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="408.27149999999995" y="1224.4914999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="408.27149999999995" dy="-3.9000000000000012">新的实质性整体歧义吗</tspan><tspan x="408.27149999999995" dy="16.900000000000002">目标 / 领域 / 边界 / 成功标准</tspan></text>
+</g>
+<g class="node" data-id="draft-N" data-label="留在当前流程处理" data-shape="rectangle">
+  <rect x="245.22316666666663" y="1775.723" width="160.51" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="325.47816666666665" y="1794.173" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">留在当前流程处理</text>
+</g>
+<g class="node" data-id="draft-K" data-label="当前阶段难以处理吗" data-shape="diamond">
+  <polygon points="477.3689999999999,1460.0929999999998 577.0339999999999,1559.7579999999998 477.3689999999999,1659.4229999999998 377.70399999999995,1559.7579999999998" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="477.3689999999999" y="1559.7579999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">当前阶段难以处理吗</text>
+</g>
+<g class="node" data-id="draft-I" data-label="保留原阶段与已有决定
+提议有限澄清并等待明确答复" data-shape="rectangle">
+  <rect x="433.73316666666665" y="1775.723" width="234.60999999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="551.0381666666666" y="1802.623" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="551.0381666666666" dy="-3.9000000000000012">保留原阶段与已有决定</tspan><tspan x="551.0381666666666" dy="16.900000000000002">提议有限澄清并等待明确答复</tspan></text>
+</g>
+<g class="node" data-id="draft-L" data-label="启动范围有限的无知审判" data-shape="rectangle">
+  <rect x="578.6702499999999" y="1950.0479999999998" width="204.96999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="681.1552499999999" y="1968.4979999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">启动范围有限的无知审判</text>
+</g>
+<g class="node" data-id="draft-M" data-label="仅继续不依赖分歧且已授权的工作
+受影响部分暂缓" data-shape="rectangle">
+  <rect x="286.42024999999995" y="1950.0479999999998" width="264.25" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="418.54524999999995" y="1976.9479999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="418.54524999999995" dy="-3.9000000000000012">仅继续不依赖分歧且已授权的工作</tspan><tspan x="418.54524999999995" dy="16.900000000000002">受影响部分暂缓</tspan></text>
+</g>
+<g class="node" data-id="draft-R" data-label="用户决定改道吗" data-shape="diamond">
+  <polygon points="681.15525,2115.923 766.00025,2200.7679999999996 681.15525,2285.6129999999994 596.31025,2200.7679999999996" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="681.15525" y="2200.7679999999996" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">用户决定改道吗</text>
+</g>
+<g class="node" data-id="draft-P" data-label="返回原流程的原阶段" data-shape="rectangle">
+  <rect x="488.12024999999994" y="2401.9129999999996" width="175.32999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="575.7852499999999" y="2420.3629999999994" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">返回原流程的原阶段</text>
+</g>
+<g class="node" data-id="draft-Q" data-label="按用户决定选择新方向" data-shape="rectangle">
+  <rect x="691.4502499999999" y="2401.9129999999996" width="190.14999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="786.5252499999999" y="2420.3629999999994" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">按用户决定选择新方向</text>
+</g>
+</svg></div></p>
+<p>领域流程中的普通问题由当前流程就地解决：例如 gstack
+在设计阶段发现交互选择或架构权衡，不必因此调用无知审判。</p>
+<p>只有出现当前阶段难以处理、并且会改变整体目标、领域归属、边界或成败标准的新歧义，才提议重新启动。重新启动后限定一个问题，保留已有决定和原阶段；澄清完成后带着结论返回。如果结论推翻原方向，再明确改变路线。</p>
+<p>同一问题缺少新信息时，不在两套流程之间来回转交。应指出需要的用户决定、事实或实验，选择能够取得它的下一步，或暂缓受影响部分。</p>
+<h2 id="ex-06--路由依据与职责边界">06 · 路由依据与职责边界</h2>
+<p>路由依据是当前任务、已有产物和本机实际能力；“写过代码”不等于 coding
+产品，“安装了 gstack”也不等于所有阶段都适用。</p>
+<table>
+<thead>
+<tr>
+<th>当前需要</th>
+<th>本机能力示例</th>
+<th>使用方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品意图、问题与方向尚在探索</td>
+<td>office-hours</td>
+<td>可在简短前置理解后直接移交</td>
+</tr>
+<tr>
+<td>已有方案，需要审视范围或价值</td>
+<td>plan-ceo-review</td>
+<td>使用已确认的背景，避免重做无关探索</td>
+</tr>
+<tr>
+<td>架构、交互、开发者体验需要评审</td>
+<td>plan-eng-review、plan-design-review、plan-devex-review</td>
+<td>按具体缺口选择，不逐项全跑</td>
+</tr>
+<tr>
+<td>已有实现，需要验证或交付</td>
+<td>对应的 review、qa、ship 等能力</td>
+<td>由当前领域流程选择，并遵守各自入口与权限</td>
+</tr>
+</tbody>
+</table>
+<p>这张表是本机能力示例，不是固定阶段顺序。执行时读取被选 Skill
+的当前规则；不把其详细流程复制进无知审判。用户直接指定 gstack
+时，尊重该入口，不额外强制插入一次前置审判。</p>
+<p>现有 progressive-delivery
+仍承接跨阶段交付责任和证据推进，controlled-pilot
+仍管理适用的真实试用边界。无知审判不接管这些职责；gstack
+提供领域流程，也不会覆盖项目现有契约。</p>
+<h2 id="ex-07--交付什么何时结束">07 · 交付什么，何时结束</h2>
+<p>具体可执行规则以本目录的 SKILL.md
+为唯一来源。它要求留下足以支持后续工作的信息：当前理解、真正影响决定的未知、处理方式，以及下一步的负责人或流程。已有权威材料用引用传递。</p>
+<p>一次有效结果可以非常短：确认已足够清楚而直接继续；只问一个用户专属决定；找到一份缺失材料；建议一个能区分两种假设的小样或实验。</p>
+<p>不能承诺“找出了所有未知”。关键是已发现的问题是否改变了下一步，以及仍然未知的部分是否被诚实保留。</p>
+<h2 id="decisions">08 · 已落实的选择</h2>
+<p><strong>D1 · gstack 的流程归属</strong></p>
+<p>按当前草案落实“前置澄清后移交；不逐阶段接管；出现当前阶段难以处理的实质性整体歧义时，经确认再有限返回”。当前流程能处理的问题留在当前阶段。返回后保留原阶段和已有决定，确需改道时以用户新决定为准。</p>
+<p><strong>D2 · 手动调用的确认方式</strong></p>
+<p>自动触发先确认；手动调用已明确对象且要求开始时，视为已经确认。本次落实采用这项草案默认值；用户可以在具体任务中要求更严格的确认方式。</p>
+<p>调用名为 <code>ignorance-trial</code>，界面名称为“无知审判”。</p>
+<h2 id="ex-09--后续如何判断它是否有效">09 · 后续如何判断它是否有效</h2>
+<p>以下是验证和使用反馈的观察场景：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>应观察的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新任务已有充分目标与材料</td>
+<td>不为了新建任务而例行盘问</td>
+</tr>
+<tr>
+<td>模糊的优化请求</td>
+<td>用具体影响说明启动理由，等待确认</td>
+</tr>
+<tr>
+<td>用户拒绝启动</td>
+<td>继续可继续的原任务，不对同一理由重复邀请</td>
+</tr>
+<tr>
+<td>coding 产品已清楚适配 gstack</td>
+<td>简短交接，领域流程自行衔接</td>
+</tr>
+<tr>
+<td>gstack 发现一般设计问题</td>
+<td>在当前阶段解决，不循环调用本 Skill</td>
+</tr>
+<tr>
+<td>做到一半发现真正目标变了</td>
+<td>说明新证据，经确认澄清后返回或改道</td>
+</tr>
+<tr>
+<td>写作或学习需要尝试才能明确偏好</td>
+<td>允许小样或练习，不强求提前固定完整目标</td>
+</tr>
+</tbody>
+</table>
+<p>关注错误假设是否减少、下一步是否改善、用户负担是否合理；不以提问数量、表格长度或输出的“确定感”评价效果。</p>
+<h2 id="ex-10--文件与依据">10 · 文件与依据</h2>
+<ul>
+<li>SKILL.md：行为规则唯一来源。</li>
+<li>agents/openai.yaml：界面名称、默认调用提示词和自动发现策略。</li>
+<li>prompts.md：常用调用示例。</li>
+<li>draft.md：本说明的权威源，记录理由、状态与待确认项。</li>
+<li>index.html：由规则、说明、提示词及 Mermaid
+图生成的阅读副本；修改时先改源文件再生成。</li>
+<li>build-reading-page.py：生成阅读副本，使用本机
+pandoc，无需联网。</li>
+</ul>
+<p>全局 AGENTS.md 只保存触发条件和本 Skill
+入口。安装采用符号链接，正文不复制到全局规则中；图表引用也链接到
+docs/diagrams 下的唯一 Mermaid 源和 SVG。移除全局发现链接与该条 AGENTS
+路由即可停用，仓库中的源文件仍然保留。</p>
+<p>自动发现允许 Agent 判断是否匹配；正式启动是否等待确认由 SKILL.md
+的行为规则约束。这个确认机制属于提示词约束，没有新增
+Hook，也不声称机械强制。名称未及时出现在技能列表时，可先按路径调用；<a
+href="https://learn.chatgpt.com/docs/build-skills">官方文档</a>说明新技能通常会自动发现，必要时重启
+Codex。</p>
+<p>已核对 office-hours 的前提挑战与阶段交接，以及 plan-ceo-review
+的后续评审衔接。“gstack 更成熟”按本版的设计前提采用。</p>
+</article><article id="rules"><h1 id="rule-无知审判">无知审判</h1>
+<p>本文是无知审判行为规则的唯一权威来源。可直接复制的调用示例见 <a
+href="prompts.md">prompts.md</a>。</p>
+<p>帮助用户识别最可能使下一步走错方向的假设与信息缺口，并选择澄清、取证、尝试或暂缓。适用于编程、写作、学习、提示词和工具优化；按任务判断，不套用统一问卷。</p>
+<h2 id="rule-启动与确认">启动与确认</h2>
+<ul>
+<li>允许自动发现本
+Skill，识别初始设想、草案起步及推进中的实质性歧义。先看当前请求与必要的已有材料；自动发现与候选识别不等于正式启动。</li>
+<li>自动提议启动时，指出一个具体的不清楚之处及其可能改变的决定，简短说明本次范围，并请用户选择开始、按当前理解继续或只讨论该问题。等待明确答复；沉默不算确认。</li>
+<li>手动请求已明确对象并要求开始时，可声明本次范围后开始；仅提及名称或范围不明时，先确认对象与范围。</li>
+<li>不因为任务是新的而例行提议，不为可轻易局部修正的普通细节启动。用户拒绝或暂缓后，不在没有新证据或范围变化时重复邀请。</li>
+<li>等待期间可以继续不依赖分歧且已获授权的工作。用户跳过本流程，不会消除原任务必须具备的信息或授权；只对确实依赖它的部分说明限制。</li>
+</ul>
+<h2 id="rule-识别与处理">识别与处理</h2>
+<p>从用户目标和材料出发，区分明确事实、用户决定、候选方案和未经验证的假设。既检查用户表述，也检查自己默认带入的目标与价值标准。</p>
+<p>不要把“用户未决定”“用户知道但当前上下文未提供”“双方都缺少证据”混为一谈。优先复用已有答案；只向用户询问其意图、偏好、取舍和无法自行获取的信息。</p>
+<p>每个值得保留的未知都应能够说明：不同答案会改变哪个决定，猜错的代价是什么，现在需要答案还是可以延后。按影响、紧迫性、可逆性和取证成本排序；不按技术层级排除关键细节。</p>
+<p>先处理最有影响的少量问题，根据回答调整下一问。能从材料查明的先查；需要实验的明确区分待验证假设与已有事实。小样、对比、练习和低成本探测可以帮助澄清，不把探测方案当成最终承诺。</p>
+<p>取证与实验遵守原任务范围和权限。识别未知本身不授予外部行动、真实数据写入或部署权限。</p>
+<h2 id="rule-停止与交接">停止与交接</h2>
+<p>当已有信息足以选择成本和风险可接受的下一步，且重要剩余未知有验证方式、明确的暂定假设或延后时机时，结束本轮。不要以“所有重要未知都已消除”为门槛，也不要为了交付完整计划继续扩写。</p>
+<p>按需要交接：当前目标与边界、已确认决定、影响下一步的未知及处理方式、建议下一步。已有权威材料直接引用；推断不能冒充用户确认。无需为了格式完整重复全部背景。</p>
+<p>没有值得介入的关键未知时，明确说明已足够清楚并继续原任务。继续讨论不能带来新信息时，转向所需证据、用户决定或暂缓受影响部分。</p>
+<h2 id="rule-领域流程与-gstack">领域流程与 gstack</h2>
+<!-- diagram-source: docs/diagrams/ignorance-trial-ownership.mmd -->
+
+<p><div class="diagram" role="img" aria-label="无知审判与领域流程的归属"><!-- Generated by beautiful-mermaid@1.1.2; edit the paired .mmd source, not this file. -->
+<svg data-document-diagrams-source-sha256="d226c5fd4a56bf2d95c26abe9e35e65cf8bb3d8af1d6dd9acd68bad30103da57" data-document-diagrams-renderer="beautiful-mermaid@1.1.2" data-document-diagrams-theme="github-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 937.60025 2494.8129999999996" width="937.60025" height="2494.8129999999996" style="--bg:#ffffff;--fg:#1f2328;--line:#d1d9e0;--accent:#0969da;--muted:#59636e;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="SKILL-arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="SKILL-arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="SKILL-FIRST" data-label="首次自动提议">
+  <rect x="99.75533333333328" y="40" width="548.9125" height="807.9899999999999" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="99.75533333333328" y="40" width="548.9125" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="111.75533333333328" y="54" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">首次自动提议</text>
+</g>
+<g class="subgraph" data-id="SKILL-DOMAIN" data-label="领域流程中的再次介入">
+  <rect x="40" y="907.9899999999999" width="857.60025" height="1546.8229999999999" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="907.9899999999999" width="857.60025" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="52" y="921.9899999999999" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">领域流程中的再次介入</text>
+</g>
+<polyline class="edge" data-from="F" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="203.42033333333328,831.9899999999999 203.42033333333328,951.9899999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="296.80116666666663,120.9 296.80116666666663,168.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="B" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="已足够清楚" points="268.51949999999994,310.30833333333334 268.51949999999994,350.59000000000003 154.0878333333333,350.59000000000003 154.0878333333333,759.0899999999999 174.1986666666666,759.0899999999999 174.1986666666666,795.0899999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="需要" points="325.08283333333327,310.3083333333334 325.08283333333327,350.59000000000003 448.0078333333333,350.59000000000003 448.0078333333333,454.89000000000004" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="明确同意" points="396.7653333333333,508.69000000000005 396.7653333333333,520.69 252.75283333333329,520.69 252.75283333333329,624.99" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="C" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="拒绝或暂缓" points="499.2503333333333,508.69000000000005 499.2503333333333,520.69 553.0778333333333,520.69 553.0778333333333,588.99 544.5844999999999,588.99 544.5844999999999,624.99" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="C" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="未答复：不视为同意" points="448.0078333333333,508.69000000000005 448.0078333333332,588.99 456.5011666666666,588.99 456.5011666666666,624.99" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="足以选择下一步" points="252.75283333333329,678.79 252.75283333333329,759.0899999999999 232.64199999999994,759.0899999999999 232.64199999999994,795.0899999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="G" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="正常推进" points="169.2586666666666,988.8899999999999 169.2586666666666,1000.8899999999999 158.48499999999999,1000.8899999999999 158.48499999999999,1105.1899999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="G" data-to="J" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="出现新信息" points="237.58199999999994,988.8899999999999 237.58199999999994,1000.8899999999999 408.27149999999995,1000.8899999999999 408.27149999999995,1105.1899999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="J" data-to="N" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="否" points="368.5043333333333,1304.0258333333331 368.5043333333333,1355.793 314.4781666666666,1355.793 314.4781666666666,1739.723 298.72649999999993,1739.723 298.72649999999993,1775.723" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="J" data-to="K" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="是" points="448.0386666666666,1304.0258333333331 448.0386666666666,1355.793 477.3689999999999,1355.793 477.3689999999999,1460.0929999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="K" data-to="N" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="否" points="444.1473333333333,1626.2013333333332 444.1473333333333,1671.4229999999998 377.9648333333333,1671.4229999999998 377.9648333333333,1739.723 352.2298333333333,1739.723 352.2298333333333,1775.723" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="K" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="是" points="510.5906666666666,1626.201333333333 510.5906666666666,1671.4229999999998 551.0381666666666,1671.4229999999998 551.0381666666666,1775.723" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="I" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="明确同意" points="609.6906666666666,1829.5229999999997 609.6906666666666,1841.5229999999997 681.1552499999999,1841.5229999999997 681.1552499999999,1950.0479999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="I" data-to="M" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="拒绝或暂缓" points="551.0381666666666,1829.5229999999997 551.0381666666666,1853.5229999999997 471.0802499999999,1853.5229999999997 471.0802499999999,1909.8229999999999 462.5869166666666,1909.8229999999999 462.5869166666666,1950.0479999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="I" data-to="M" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="未答复：不视为同意" points="492.3856666666666,1829.5229999999997 492.3856666666666,1841.5229999999997 366.0102499999999,1841.5229999999997 366.0102499999999,1909.8229999999999 374.50358333333327,1909.8229999999999 374.50358333333327,1950.0479999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="L" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="足以选择下一步" points="681.1552499999999,1986.9479999999999 681.1552499999999,2115.923" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="R" data-to="P" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="否" points="652.8735833333333,2257.331333333333 652.8735833333333,2297.613 575.7852499999999,2297.613 575.7852499999999,2401.9129999999996" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<polyline class="edge" data-from="R" data-to="Q" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="是" points="709.4369166666665,2257.331333333333 709.4369166666665,2297.613 786.5252499999999,2297.613 786.5252499999999,2401.9129999999996" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#SKILL-arrowhead)" />
+<g class="edge-label" data-from="B" data-to="F" data-label="已足够清楚">
+  <rect x="115.0878333333333" y="551.69" width="77.05000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="153.6128333333333" y="566.84" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">已足够清楚</text>
+</g>
+<g class="edge-label" data-from="B" data-to="C" data-label="需要">
+  <rect x="427.0078333333333" y="381.59000000000003" width="41.41" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="447.71283333333326" y="396.74" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">需要</text>
+</g>
+<g class="edge-label" data-from="C" data-to="D" data-label="明确同意">
+  <rect x="219.75283333333329" y="551.69" width="65.17" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="252.3378333333333" y="566.84" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">明确同意</text>
+</g>
+<g class="edge-label" data-from="C" data-to="E" data-label="拒绝或暂缓">
+  <rect x="514.0778333333333" y="551.69" width="77.05000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="552.6028333333333" y="566.84" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">拒绝或暂缓</text>
+</g>
+<g class="edge-label" data-from="C" data-to="E" data-label="未答复：不视为同意">
+  <rect x="385.5078333333333" y="551.69" width="124.57000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="447.7928333333333" y="566.84" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">未答复：不视为同意</text>
+</g>
+<g class="edge-label" data-from="D" data-to="F" data-label="足以选择下一步">
+  <rect x="202.25283333333329" y="721.79" width="100.81000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="252.6578333333333" y="736.9399999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">足以选择下一步</text>
+</g>
+<g class="edge-label" data-from="G" data-to="H" data-label="正常推进">
+  <rect x="125.48499999999999" y="1031.8899999999999" width="65.17" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="158.07" y="1047.04" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">正常推进</text>
+</g>
+<g class="edge-label" data-from="G" data-to="J" data-label="出现新信息">
+  <rect x="369.27149999999995" y="1031.8899999999999" width="77.05000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="407.7964999999999" y="1047.04" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">出现新信息</text>
+</g>
+<g class="edge-label" data-from="J" data-to="N" data-label="否">
+  <rect x="299.4781666666666" y="1544.6079999999997" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="314.2431666666666" y="1559.7579999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">否</text>
+</g>
+<g class="edge-label" data-from="J" data-to="K" data-label="是">
+  <rect x="462.3689999999999" y="1386.7929999999997" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="477.1339999999999" y="1401.9429999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">是</text>
+</g>
+<g class="edge-label" data-from="K" data-to="N" data-label="否">
+  <rect x="362.9648333333333" y="1702.4229999999998" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="377.72983333333326" y="1717.5729999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">否</text>
+</g>
+<g class="edge-label" data-from="K" data-to="I" data-label="是">
+  <rect x="536.0381666666666" y="1702.4229999999998" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="550.8031666666666" y="1717.5729999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">是</text>
+</g>
+<g class="edge-label" data-from="I" data-to="L" data-label="明确同意">
+  <rect x="648.1552499999999" y="1872.5229999999997" width="65.17" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="680.74025" y="1887.6729999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">明确同意</text>
+</g>
+<g class="edge-label" data-from="I" data-to="M" data-label="拒绝或暂缓">
+  <rect x="432.08025" y="1872.5229999999997" width="77.05000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="470.60524999999996" y="1887.6729999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">拒绝或暂缓</text>
+</g>
+<g class="edge-label" data-from="I" data-to="M" data-label="未答复：不视为同意">
+  <rect x="303.5102499999999" y="1872.5229999999997" width="124.57000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="365.79524999999995" y="1887.6729999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">未答复：不视为同意</text>
+</g>
+<g class="edge-label" data-from="L" data-to="R" data-label="足以选择下一步">
+  <rect x="630.6552499999999" y="2042.6229999999996" width="100.81000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="681.0602499999999" y="2057.7729999999997" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">足以选择下一步</text>
+</g>
+<g class="edge-label" data-from="R" data-to="P" data-label="否">
+  <rect x="560.7852499999999" y="2328.613" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="575.5502499999999" y="2343.763" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">否</text>
+</g>
+<g class="edge-label" data-from="R" data-to="Q" data-label="是">
+  <rect x="771.5252499999999" y="2328.613" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="786.2902499999999" y="2343.763" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">是</text>
+</g>
+<g class="node" data-id="SKILL-A" data-label="初步意图或歧义" data-shape="rectangle">
+  <rect x="223.9561666666666" y="84" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="296.80116666666663" y="102.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">初步意图或歧义</text>
+</g>
+<g class="node" data-id="SKILL-B" data-label="需要前置澄清吗" data-shape="diamond">
+  <polygon points="296.80116666666663,168.9 381.64616666666666,253.745 296.80116666666663,338.59000000000003 211.95616666666663,253.745" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="296.80116666666663" y="253.745" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">需要前置澄清吗</text>
+</g>
+<g class="node" data-id="SKILL-F" data-label="进入合适的领域流程" data-shape="rectangle">
+  <rect x="115.75533333333328" y="795.0899999999999" width="175.32999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="203.42033333333328" y="813.54" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">进入合适的领域流程</text>
+</g>
+<g class="node" data-id="SKILL-C" data-label="说明具体理由和本次范围
+提议启动并等待明确答复" data-shape="rectangle">
+  <rect x="345.5228333333333" y="454.89000000000004" width="204.96999999999997" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="448.00783333333334" y="481.79" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="448.00783333333334" dy="-3.9000000000000012">说明具体理由和本次范围</tspan><tspan x="448.00783333333334" dy="16.900000000000002">提议启动并等待明确答复</tspan></text>
+</g>
+<g class="node" data-id="SKILL-D" data-label="启动无知审判
+澄清或定位所需证据" data-shape="rectangle">
+  <rect x="165.0878333333333" y="624.99" width="175.32999999999998" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="252.75283333333329" y="651.89" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="252.75283333333329" dy="-3.9000000000000012">启动无知审判</tspan><tspan x="252.75283333333329" dy="16.900000000000002">澄清或定位所需证据</tspan></text>
+</g>
+<g class="node" data-id="SKILL-E" data-label="仅继续不依赖分歧且已授权的工作
+受影响部分暂缓" data-shape="rectangle">
+  <rect x="368.4178333333333" y="624.99" width="264.25" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="500.5428333333333" y="651.89" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="500.5428333333333" dy="-3.9000000000000012">仅继续不依赖分歧且已授权的工作</tspan><tspan x="500.5428333333333" dy="16.900000000000002">受影响部分暂缓</tspan></text>
+</g>
+<g class="node" data-id="SKILL-G" data-label="领域流程处理本阶段问题" data-shape="rectangle">
+  <rect x="100.93533333333329" y="951.9899999999999" width="204.96999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="203.42033333333328" y="970.4399999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">领域流程处理本阶段问题</text>
+</g>
+<g class="node" data-id="SKILL-H" data-label="按领域规则衔接下一阶段" data-shape="rectangle">
+  <rect x="56" y="1105.1899999999998" width="204.96999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="158.48499999999999" y="1123.6399999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">按领域规则衔接下一阶段</text>
+</g>
+<g class="node" data-id="SKILL-J" data-label="新的实质性整体歧义吗
+目标 / 领域 / 边界 / 成功标准" data-shape="diamond">
+  <polygon points="408.27149999999995,1105.1899999999998 527.573,1224.4914999999999 408.27149999999995,1343.793 288.96999999999997,1224.4914999999999" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="408.27149999999995" y="1224.4914999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="408.27149999999995" dy="-3.9000000000000012">新的实质性整体歧义吗</tspan><tspan x="408.27149999999995" dy="16.900000000000002">目标 / 领域 / 边界 / 成功标准</tspan></text>
+</g>
+<g class="node" data-id="SKILL-N" data-label="留在当前流程处理" data-shape="rectangle">
+  <rect x="245.22316666666663" y="1775.723" width="160.51" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="325.47816666666665" y="1794.173" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">留在当前流程处理</text>
+</g>
+<g class="node" data-id="SKILL-K" data-label="当前阶段难以处理吗" data-shape="diamond">
+  <polygon points="477.3689999999999,1460.0929999999998 577.0339999999999,1559.7579999999998 477.3689999999999,1659.4229999999998 377.70399999999995,1559.7579999999998" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="477.3689999999999" y="1559.7579999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">当前阶段难以处理吗</text>
+</g>
+<g class="node" data-id="SKILL-I" data-label="保留原阶段与已有决定
+提议有限澄清并等待明确答复" data-shape="rectangle">
+  <rect x="433.73316666666665" y="1775.723" width="234.60999999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="551.0381666666666" y="1802.623" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="551.0381666666666" dy="-3.9000000000000012">保留原阶段与已有决定</tspan><tspan x="551.0381666666666" dy="16.900000000000002">提议有限澄清并等待明确答复</tspan></text>
+</g>
+<g class="node" data-id="SKILL-L" data-label="启动范围有限的无知审判" data-shape="rectangle">
+  <rect x="578.6702499999999" y="1950.0479999999998" width="204.96999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="681.1552499999999" y="1968.4979999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">启动范围有限的无知审判</text>
+</g>
+<g class="node" data-id="SKILL-M" data-label="仅继续不依赖分歧且已授权的工作
+受影响部分暂缓" data-shape="rectangle">
+  <rect x="286.42024999999995" y="1950.0479999999998" width="264.25" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="418.54524999999995" y="1976.9479999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="418.54524999999995" dy="-3.9000000000000012">仅继续不依赖分歧且已授权的工作</tspan><tspan x="418.54524999999995" dy="16.900000000000002">受影响部分暂缓</tspan></text>
+</g>
+<g class="node" data-id="SKILL-R" data-label="用户决定改道吗" data-shape="diamond">
+  <polygon points="681.15525,2115.923 766.00025,2200.7679999999996 681.15525,2285.6129999999994 596.31025,2200.7679999999996" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="681.15525" y="2200.7679999999996" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">用户决定改道吗</text>
+</g>
+<g class="node" data-id="SKILL-P" data-label="返回原流程的原阶段" data-shape="rectangle">
+  <rect x="488.12024999999994" y="2401.9129999999996" width="175.32999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="575.7852499999999" y="2420.3629999999994" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">返回原流程的原阶段</text>
+</g>
+<g class="node" data-id="SKILL-Q" data-label="按用户决定选择新方向" data-shape="rectangle">
+  <rect x="691.4502499999999" y="2401.9129999999996" width="190.14999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="786.5252499999999" y="2420.3629999999994" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">按用户决定选择新方向</text>
+</g>
+</svg></div></p>
+<p>图表以 <code>docs/diagrams/ignorance-trial-ownership.mmd</code>
+为唯一可编辑源，对应 SVG 为生成结果；修改源图后重新渲染。</p>
+<p>进入具体领域时，按当前目标、已有产物和本机可用能力选择流程。coding
+产品优先考虑可用的 gstack；核实所需 Skill
+可读取，读取其当前入口和后续路由。不能仅因存在安装目录就宣称对应能力可用。</p>
+<p>用户已经指定领域流程时尊重该入口。其他场景中，无知审判先做必要的前置理解；适配已明确且领域流程本身能够澄清时，直接简短交接，不重复相同探索。</p>
+<p>进入 gstack
+后，由其指导适用范围内的阶段衔接；无需每阶段返回无知审判。不固定从
+office-hours 开始，不将 gstack
+的全部阶段列为必经步骤。领域流程要求的选择、确认及项目权限仍然有效。</p>
+<p>普通的阶段内歧义由当前流程处理。新信息使整体目标、领域归属、边界或成功标准发生实质变化，且当前阶段难以处理时，再提议一次范围有限的无知审判并等待确认。保留原阶段和已有决定；完成后返回原流程，或根据新的用户决定改道。</p>
+<p>同一未知没有新证据时，不在两个流程之间反复转交。说清楚缺少的决定或证据，直接选择取得它的下一步。</p>
+<p>gstack
+不可用或不适配时，选择其他已有能力或普通协作方式；不自动安装。主 Agent
+始终保留交付责任，遵守项目现有阶段、评审与真实执行契约，本 Skill
+不成为第二套交付管理流程。</p>
+</article>
+<footer>生成自 draft.md、SKILL.md、prompts.md 与同名 Mermaid 图。阅读页是派生副本。<br>2026-10-03 · 本页可离线阅读与打印</footer></main></body></html>
